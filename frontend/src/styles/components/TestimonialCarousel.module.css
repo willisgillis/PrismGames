@@ -1,0 +1,63 @@
+.section {
+  padding: var(--space-12) var(--space-6) var(--space-8);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.inner {
+  position: relative;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-10) var(--space-8);
+  background-color: var(--surface);
+}
+
+.quoteIcon {
+  position: absolute;
+  top: -18px;
+  left: var(--space-6);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--surface);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.quote {
+  text-align: center;
+}
+
+.text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--ink);
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
+}
+
+.gameName {
+  font-style: normal;
+  font-weight: var(--fw-regular);
+}
+
+.attribution {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink2);
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: var(--space-8) var(--space-5);
+  }
+}

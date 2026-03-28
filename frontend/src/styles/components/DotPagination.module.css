@@ -1,0 +1,25 @@
+.dots {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  padding: var(--space-6) 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ink3);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.dot:hover {
+  background-color: var(--ink2);
+}
+
+.active {
+  background-color: var(--ink);
+}

@@ -1,0 +1,61 @@
+.tracker {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink3);
+}
+
+.completed {
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+.completed .label {
+  color: var(--surface);
+}
+
+.current {
+  border-color: var(--accent);
+  background-color: transparent;
+}
+
+.current .label {
+  color: var(--accent);
+  font-weight: var(--fw-medium);
+}
+
+.missed {
+  border-style: dashed;
+  border-color: var(--ink3);
+}
+
+.missed .label {
+  color: var(--ink3);
+}
+
+.upcoming {
+  border-color: var(--line);
+}
+
+.upcoming .label {
+  color: var(--ink3);
+}

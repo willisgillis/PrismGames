@@ -1,0 +1,31 @@
+.section {
+  width: 100%;
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-2) var(--space-6) var(--space-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-left: var(--space-6);
+
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Center cards when they fit */
+@media (min-width: 1120px) {
+  .strip {
+    justify-content: center;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}

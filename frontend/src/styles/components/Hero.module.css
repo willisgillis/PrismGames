@@ -1,0 +1,28 @@
+.hero {
+  text-align: center;
+  padding: var(--space-20) var(--space-6) var(--space-10);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: var(--space-4);
+}
+
+.date {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink2);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: var(--space-12) var(--space-6) var(--space-8);
+  }
+}
