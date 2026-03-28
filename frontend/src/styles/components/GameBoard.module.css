@@ -1,0 +1,14 @@
+.board {
+  grid-area: board;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-size), 1fr);
+  grid-template-rows: repeat(var(--grid-size), 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: min(100vw - 48px, 480px);
+  margin: 0 auto;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--surface);
+}

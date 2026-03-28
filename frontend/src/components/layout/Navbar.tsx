@@ -1,5 +1,4 @@
 import Logo from '../ui/Logo'
-import Button from '../ui/Button'
 import styles from '../../styles/components/Navbar.module.css'
 
 export default function Navbar() {
@@ -7,14 +6,7 @@ export default function Navbar() {
     <nav className={styles.nav}>
       <div className={styles.inner}>
         <Logo />
-        <div className={styles.actions}>
-          <Button variant="ghost" size="sm">
-            Log In
-          </Button>
-          <Button variant="secondary" size="sm">
-            Sign Up
-          </Button>
-        </div>
+        <div className={styles.actions} />
       </div>
     </nav>
   )

@@ -7,9 +7,9 @@ export default function Hero() {
   return (
     <section className={styles.hero}>
       <h1 className={styles.headline}>
-        Daily puzzles worth
+        One puzzle a day.
         <br />
-        thinking about
+        No more, no less.
       </h1>
       <p className={styles.date}>{today}</p>
     </section>

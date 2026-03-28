@@ -48,4 +48,13 @@
   /* Layout */
   --max-width: 1200px;
   --nav-height: 64px;
+
+  /* Facets game colors */
+  --facet-0: #c2410c;
+  --facet-1: #2563eb;
+  --facet-2: #16a34a;
+  --facet-3: #ca8a04;
+  --facet-4: #7c3aed;
+  --facet-5: #e11d48;
+  --facet-6: #475569;
 }

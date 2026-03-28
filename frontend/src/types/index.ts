@@ -12,6 +12,7 @@ export interface Game {
   title: string
   description: string
   color: string
+  image?: string
   status: 'active' | 'coming-soon'
   progress: DayProgress[]
 }
