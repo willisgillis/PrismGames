@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { COLORS } from '../../games/facets'
 import Button from '../ui/Button'
 import TutorialBoard from './TutorialBoard'
 import styles from '../../styles/components/HowToPlay.module.css'
@@ -8,7 +7,7 @@ interface HowToPlayProps {
   onClose: () => void
 }
 
-const TOTAL_STEPS = 5
+const TOTAL_STEPS = 3
 
 export default function HowToPlay({ onClose }: HowToPlayProps) {
   const [step, setStep] = useState(0)
@@ -16,7 +15,7 @@ export default function HowToPlay({ onClose }: HowToPlayProps) {
   const next = () => {
     if (step < TOTAL_STEPS - 1) setStep(s => s + 1)
     else {
-      localStorage.setItem('facets-tutorial-seen', '1')
+      localStorage.setItem('facets-tutorial-seen-v2', '1')
       onClose()
     }
   }
@@ -26,7 +25,7 @@ export default function HowToPlay({ onClose }: HowToPlayProps) {
   }
 
   const skip = () => {
-    localStorage.setItem('facets-tutorial-seen', '1')
+    localStorage.setItem('facets-tutorial-seen-v2', '1')
     onClose()
   }
 
@@ -47,16 +46,19 @@ export default function HowToPlay({ onClose }: HowToPlayProps) {
             <>
               <h3 className={styles.heading}>Fill the Grid</h3>
               <p className={styles.description}>
-                Every cell in the grid must be painted with a color. Tap a color
-                from the palette, then tap cells to fill them.
+                Place the numbers 1 to N in every row and column. Each number
+                appears exactly once per row and once per column — just like
+                Sudoku.
               </p>
               <div className={styles.exampleGrid}>
-                {[0, 1, 2, 0, 1, 2, 0, 1, 2].map((color, i) => (
-                  <div
-                    key={i}
-                    className={styles.exampleCell}
-                    style={{ backgroundColor: COLORS[color].hex }}
-                  />
+                {[1, 2, 3, 3, 1, 2, 2, 3, 1].map((n, i) => (
+                  <div key={i} className={styles.exampleCell} style={{
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    fontFamily: 'var(--font-body)', fontSize: '1.125rem', fontWeight: 600,
+                    color: 'var(--ink)', backgroundColor: 'var(--surface)',
+                  }}>
+                    {n}
+                  </div>
                 ))}
               </div>
             </>
@@ -64,97 +66,48 @@ export default function HowToPlay({ onClose }: HowToPlayProps) {
 
           {step === 1 && (
             <>
-              <h3 className={styles.heading}>One of Each per Region</h3>
+              <h3 className={styles.heading}>Match the Cage Math</h3>
               <p className={styles.description}>
-                The grid is divided into outlined regions. Each region must
-                contain exactly one cell of each color. No repeats within a
-                region.
+                Cells are grouped into colored cages. Each cage shows a target
+                number and an operation (+, −, ×, ÷). The numbers inside each
+                cage must produce the target using that operation.
               </p>
-              <div className={styles.regionExample}>
-                <div className={styles.exampleGrid}>
-                  {[0, 0, 1, 0, 1, 1, 2, 2, 2].map((region, i) => (
-                    <div
-                      key={i}
-                      className={styles.exampleCell}
-                      style={{
-                        backgroundColor: 'var(--surface)',
-                        borderWidth: '2px',
-                        borderColor: region === 0 ? COLORS[0].hex : region === 1 ? COLORS[1].hex : COLORS[2].hex,
-                      }}
-                    />
-                  ))}
+              <div className={styles.examples}>
+                <div className={styles.stripeDemo}>
+                  <div className={styles.clueNumber}>8+</div>
+                  <div className={styles.exampleRow}>
+                    {[3, 5].map((n, i) => (
+                      <div key={i} className={styles.exampleCell} style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontFamily: 'var(--font-body)', fontSize: '1.125rem', fontWeight: 600,
+                        color: 'var(--ink)', backgroundColor: '#dbeafe',
+                      }}>
+                        {n}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <p className={styles.annotation}>
-                  Each outlined group gets one of each color
-                </p>
+                <p className={styles.annotation}>3 + 5 = 8</p>
+                <div className={styles.stripeDemo}>
+                  <div className={styles.clueNumber}>12×</div>
+                  <div className={styles.exampleRow}>
+                    {[2, 3, 2].map((n, i) => (
+                      <div key={i} className={styles.exampleCell} style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontFamily: 'var(--font-body)', fontSize: '1.125rem', fontWeight: 600,
+                        color: 'var(--ink)', backgroundColor: '#dcfce7',
+                      }}>
+                        {n}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <p className={styles.annotation}>2 × 3 × 2 = 12</p>
               </div>
             </>
           )}
 
           {step === 2 && (
-            <>
-              <h3 className={styles.heading}>Read the Stripe Clues</h3>
-              <p className={styles.description}>
-                Numbers along the edges tell you how many contiguous color
-                groups (&ldquo;stripes&rdquo;) appear in that row or column.
-              </p>
-              <div className={styles.stripeDemo}>
-                <div className={styles.clueNumber}>3</div>
-                <div className={styles.exampleRow}>
-                  {[0, 0, 1, 1, 2].map((c, i) => (
-                    <div
-                      key={i}
-                      className={styles.exampleCell}
-                      style={{ backgroundColor: COLORS[c].hex }}
-                    />
-                  ))}
-                </div>
-              </div>
-              <p className={styles.annotation}>
-                3 stripes: one terracotta group, one denim group, one fern group
-              </p>
-            </>
-          )}
-
-          {step === 3 && (
-            <>
-              <h3 className={styles.heading}>Stripe Counting Examples</h3>
-              <div className={styles.examples}>
-                <div className={styles.stripeDemo}>
-                  <div className={styles.clueNumber}>2</div>
-                  <div className={styles.exampleRow}>
-                    {[0, 0, 0, 1, 1].map((c, i) => (
-                      <div
-                        key={i}
-                        className={styles.exampleCell}
-                        style={{ backgroundColor: COLORS[c].hex }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <p className={styles.annotation}>
-                  2 stripes: one terracotta group, one denim group
-                </p>
-                <div className={styles.stripeDemo}>
-                  <div className={styles.clueNumber}>4</div>
-                  <div className={styles.exampleRow}>
-                    {[0, 1, 0, 2, 1].map((c, i) => (
-                      <div
-                        key={i}
-                        className={styles.exampleCell}
-                        style={{ backgroundColor: COLORS[c].hex }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <p className={styles.annotation}>
-                  4 stripes: colors alternate creating four groups
-                </p>
-              </div>
-            </>
-          )}
-
-          {step === 4 && (
             <>
               <h3 className={styles.heading}>Try It!</h3>
               <p className={styles.description}>
@@ -166,12 +119,7 @@ export default function HowToPlay({ onClose }: HowToPlayProps) {
         </div>
 
         <div className={styles.footer}>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={back}
-            disabled={step === 0}
-          >
+          <Button variant="ghost" size="sm" onClick={back} disabled={step === 0}>
             Back
           </Button>
           <div className={styles.stepDots}>
