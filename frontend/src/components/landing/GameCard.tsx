@@ -16,16 +16,11 @@ export default function GameCard({ game, liveProgress }: GameCardProps) {
     <article className={`${styles.card} ${isComingSoon ? styles.comingSoon : ''}`}>
       <div className={styles.illustration} style={{ backgroundColor: game.color }}>
         {game.slug === 'facets' ? (
-          <div className={styles.facetsGrid}>
-            {[
-              '#c2410c','#2563eb','#16a34a','#ca8a04','#7c3aed',
-              '#16a34a','#ca8a04','#c2410c','#7c3aed','#2563eb',
-              '#7c3aed','#c2410c','#2563eb','#16a34a','#ca8a04',
-              '#2563eb','#7c3aed','#ca8a04','#c2410c','#16a34a',
-              '#ca8a04','#16a34a','#7c3aed','#2563eb','#c2410c',
-            ].map((color, i) => (
-              <div key={i} style={{ backgroundColor: color }} />
-            ))}
+          <div className={styles.facetsMath}>
+            <span className={styles.mathSymbol}>+</span>
+            <span className={styles.mathSymbol}>−</span>
+            <span className={styles.mathSymbol}>×</span>
+            <span className={styles.mathSymbol}>÷</span>
           </div>
         ) : (
           <span className={styles.icon}>{isComingSoon ? '?' : game.title.charAt(0)}</span>
