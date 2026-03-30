@@ -25,7 +25,7 @@ export default function GameCell({
   isSolved,
   hasConflict,
   cageLabel,
-  cageColorIndex,
+  cageColorIndex: _cageColorIndex,
   gridSize,
   thickTop,
   thickRight,

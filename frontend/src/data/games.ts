@@ -4,7 +4,7 @@ export const games: Game[] = [
   {
     slug: 'facets',
     title: 'Facets',
-    description: 'Paint the grid with colors using region and stripe clues',
+    description: 'Fill the grid with numbers using logic and cage math',
     color: '#1c1917',
     status: 'active',
     progress: [

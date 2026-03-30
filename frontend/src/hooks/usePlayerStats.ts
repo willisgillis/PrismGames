@@ -46,7 +46,7 @@ function getYesterdayEST(): string {
   const now = new Date()
   const estNow = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }))
   estNow.setDate(estNow.getDate() - 1)
-  return estNow.toISOString().split('T')[0]
+  return estNow.toLocaleDateString('en-CA')
 }
 
 /** Recalculate streak from completion history */
@@ -136,7 +136,7 @@ export function usePlayerStats() {
     return days.map((day, i) => {
       const d = new Date(monday)
       d.setDate(d.getDate() + i)
-      const dateStr = d.toISOString().split('T')[0]
+      const dateStr = d.toLocaleDateString('en-CA')
 
       let status: 'completed' | 'missed' | 'current' | 'upcoming'
       if (dateStr === today) {
