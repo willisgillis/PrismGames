@@ -1,12 +1,15 @@
-import { COLORS } from '../../games/facets'
-import type { ColorIndex } from '../../games/facets'
 import styles from '../../styles/components/GameCell.module.css'
 
 interface GameCellProps {
-  color: ColorIndex | null
-  isPrefilled: boolean
+  value: number | null
+  pencilMarks: number[]
+  isGiven: boolean
   isSelected: boolean
   isSolved: boolean
+  hasConflict: boolean
+  cageLabel: string | null
+  cageColorIndex: number
+  gridSize: number
   thickTop: boolean
   thickRight: boolean
   thickBottom: boolean
@@ -15,10 +18,15 @@ interface GameCellProps {
 }
 
 export default function GameCell({
-  color,
-  isPrefilled,
+  value,
+  pencilMarks,
+  isGiven,
   isSelected,
   isSolved,
+  hasConflict,
+  cageLabel,
+  cageColorIndex,
+  gridSize,
   thickTop,
   thickRight,
   thickBottom,
@@ -27,30 +35,46 @@ export default function GameCell({
 }: GameCellProps) {
   const classNames = [
     styles.cell,
-    isPrefilled ? styles.prefilled : '',
+    isGiven ? styles.given : '',
     isSelected ? styles.selected : '',
     isSolved ? styles.solved : '',
+    hasConflict ? styles.conflict : '',
     thickTop ? styles.thickTop : '',
     thickRight ? styles.thickRight : '',
     thickBottom ? styles.thickBottom : '',
     thickLeft ? styles.thickLeft : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-
-  const bg = color !== null ? COLORS[color].hex : undefined
+  ].filter(Boolean).join(' ')
 
   return (
     <button
       className={classNames}
-      style={bg ? { backgroundColor: bg } : undefined}
       onClick={onClick}
-      disabled={isPrefilled || isSolved}
+      disabled={isSolved}
       aria-label={
-        color !== null
-          ? `${COLORS[color].name}${isPrefilled ? ' (given)' : ''}`
+        value !== null
+          ? `${value}${isGiven ? ' (given)' : ''}`
           : 'Empty cell'
       }
-    />
+    >
+      {cageLabel && (
+        <span className={styles.cageLabel}>{cageLabel}</span>
+      )}
+      {value !== null ? (
+        <span className={`${styles.value} ${isGiven ? styles.givenValue : ''}`}>
+          {value}
+        </span>
+      ) : pencilMarks.length > 0 ? (
+        <div
+          className={styles.pencilGrid}
+          style={{ '--pencil-cols': Math.ceil(Math.sqrt(gridSize)) } as React.CSSProperties}
+        >
+          {Array.from({ length: gridSize }, (_, i) => (
+            <span key={i} className={styles.pencilMark}>
+              {pencilMarks.includes(i + 1) ? i + 1 : ''}
+            </span>
+          ))}
+        </div>
+      ) : null}
+    </button>
   )
 }
