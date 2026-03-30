@@ -5,42 +5,17 @@
 }
 
 .boardArea {
-  display: grid;
-  grid-template-areas:
-    '.          topClues    .'
-    'leftClues  board       rightClues'
-    '.          bottomClues .'
-    '.          palette     .';
-  grid-template-columns: 28px 1fr 28px;
-  grid-template-rows: 28px auto 28px auto;
-  align-items: stretch;
-  justify-items: stretch;
-  gap: 0;
-}
-
-.topClues {
-  grid-area: topClues;
-}
-
-.leftClues {
-  grid-area: leftClues;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .board {
-  grid-area: board;
   width: 100%;
 }
 
-.rightClues {
-  grid-area: rightClues;
-}
-
-.bottomClues {
-  grid-area: bottomClues;
-}
-
 .palette {
-  grid-area: palette;
+  width: 100%;
 }
 
 .loading {
@@ -58,10 +33,5 @@
 @media (max-width: 640px) {
   .page {
     padding: var(--space-4) var(--space-3) var(--space-8);
-  }
-
-  .boardArea {
-    grid-template-columns: 22px 1fr 22px;
-    grid-template-rows: 22px auto 22px auto;
   }
 }
